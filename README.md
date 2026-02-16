@@ -160,7 +160,177 @@ pnpm add -D <package> --workspace-root
 
 ## 📄 Licença
 
-[Adicione sua licença aqui]
+MIT License
+
+---
+
+## 🔨 Como Este Projeto Foi Criado
+
+Esta seção documenta o processo passo a passo usado para criar este bootstrap. Use estas instruções para reproduzir o projeto ou criar uma nova versão quando novas versões das ferramentas surgirem.
+
+### Passo 1: Criar projeto base com Turborepo
+
+```bash
+cd  ~/projetos
+pnpm dlx create-turbo@latest
+```
+
+Isso cria a estrutura inicial do Turborepo.
+
+### Passo 2: Configurar versão do Node.js
+
+```bash
+echo "24.13.1" > .nvmrc
+```
+
+Isso define a versão específica do Node.js para o projeto.
+
+### Passo 3: Criar arquivo .editorconfig
+
+Crie o arquivo `.editorconfig` com as seguintes configurações:
+
+```ini
+root = true
+
+[*]
+indent_style = space
+indent_size = 2
+end_of_line = lf
+charset = utf-8
+trim_trailing_whitespace = true
+insert_final_newline = true
+```
+
+### Passo 4: Atualizar package.json
+
+Atualize o `package.json` com:
+
+- `"packageManager": "pnpm@10.29.3"`
+- Adicionar `engines`:
+  ```json
+  "engines": {
+    "node": ">=24"
+  }
+  ```
+- Remover `"prettier": "^3.7.4"` de `devDependencies` (se existir)
+- Remover scripts relacionados ao Prettier (se existirem)
+
+### Passo 5: Limpar dependências e reestruturar
+
+```bash
+rm -rf node_modules
+```
+
+### Passo 6: Atualizar configurações do VSCode
+
+Atualize `.vscode/settings.json` com configurações para Biome (formatação automática, default formatter, code actions).
+
+### Passo 7: Reestruturar diretórios
+
+```bash
+rm -rf apps
+rm -rf packages
+
+mkdir apps
+mkdir packages
+
+touch apps/.gitkeep
+touch packages/.gitkeep
+```
+
+Isso remove os apps/packages padrão e cria diretórios vazios com `.gitkeep` para mantê-los no Git.
+
+### Passo 8: Renomear README
+
+```bash
+mv README.md TURBOREPO.md
+touch README.md
+```
+
+Isso preserva o README original do Turborepo e cria um novo README.md para documentação do bootstrap.
+
+### Passo 9: Configurar arquivos do VSCode
+
+Certifique-se de ter os seguintes arquivos em `.vscode/`:
+- `settings.json` - Configurações do editor
+- `extensions.json` - Extensões recomendadas
+- `launch.json` - Configurações de debug
+
+### Passo 10: Instalar e configurar Biome
+
+```bash
+pnpm add -D -E @biomejs/biome --workspace-root
+pnpm exec biome init
+```
+
+### Passo 11: Configurar Biome
+
+Adicione ao `biome.json`:
+
+```json
+"formatter": {
+  "indentStyle": "space"
+}
+```
+
+### Passo 12: Instalar dependências
+
+```bash
+pnpm install
+```
+
+### Resumo dos Comandos Completos
+
+```bash
+# 1. Criar projeto base
+cd ~/projetos
+pnpm dlx create-turbo@latest
+
+# 2. Configurar Node.js
+echo "24.13.1" > .nvmrc
+
+# 3. Criar .editorconfig (criar arquivo manualmente)
+
+# 4. Atualizar package.json (editar manualmente)
+
+# 5. Limpar
+rm -rf node_modules
+
+# 6. Adicionar arquivos .vscode manualmente
+
+# 7. Reestruturar diretórios
+rm -rf apps packages
+mkdir apps packages
+touch apps/.gitkeep packages/.gitkeep
+
+# 8. Renomear README
+mv README.md TURBOREPO.md
+touch README.md
+
+# 9. Instalar Biome
+pnpm add -D -E @biomejs/biome --workspace-root
+pnpm exec biome init
+
+# 10. Configurar biome.json (editar manualmente)
+Adicione "indentStyle": "space" em "formatter"
+
+# 12. Instalar dependências
+pnpm install
+```
+
+### Notas para Versões Futuras
+
+Ao atualizar este bootstrap para novas versões:
+
+1. Verifique as versões mais recentes de:
+   - Turborepo (`pnpm dlx create-turbo@latest` sempre usa a versão mais recente)
+   - Node.js (atualize `.nvmrc` e `engines.node`)
+   - pnpm (atualize `packageManager`)
+   - Biome (atualize a versão em `devDependencies`)
+
+2. Teste todas as configurações após atualizar versões
+
+3. Atualize este README com as novas versões e mudanças
 
 ---
 
