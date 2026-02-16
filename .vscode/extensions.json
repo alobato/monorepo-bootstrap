@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "editorconfig.editorconfig",
+    "bradlc.vscode-tailwindcss",
+    "apollographql.vscode-apollo",
+    "biomejs.biome"
+  ]
+}
